@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPark — Book a Slot</title>
+  <meta name="description" content="Book your parking slot in seconds. Enter your details and confirm your reservation." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🅿️</span>
+        SmartPark
+      </a>
+      <div class="nav-links">
+        <a href="/" id="nav-map">Live Map</a>
+        <a href="/booking" class="active" id="nav-booking">Book Slot</a>
+        <a href="/admin" id="nav-admin">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page">
+    <a href="/" class="back-link">← Back to Map</a>
+
+    <div class="page-header">
+      <h1>📋 Book a Slot</h1>
+      <p>Fill in your details to reserve your parking spot</p>
+    </div>
+
+    <div class="form-wrapper">
+      <!-- Slot Info Box (filled dynamically) -->
+      <div class="slot-info-box" id="slot-info-box" style="display:none;">
+        <div class="slot-info-number" id="slot-info-number"></div>
+        <div class="slot-info-text">
+          <strong>Slot Selected</strong><br>
+          This slot is available and ready to book
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🚗 Booking Details</h2>
+
+        <form id="booking-form" novalidate>
+          <!-- Slot Number (readonly, pre-filled from URL) -->
+          <div class="form-group">
+            <label for="slot-display">Slot Number</label>
+            <input
+              type="text"
+              id="slot-display"
+              placeholder="Select a slot from the map"
+              readonly
+            />
+          </div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="user-name">Full Name</label>
+            <input
+              type="text"
+              id="user-name"
+              placeholder="e.g. Tanisha Kulshrestha"
+              maxlength="60"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <!-- Vehicle Number -->
+          <div class="form-group">
+            <label for="vehicle-number">Vehicle Number</label>
+            <input
+              type="text"
+              id="vehicle-number"
+              placeholder="e.g. DL 9C AB 1234"
+              maxlength="20"
+              required
+              autocomplete="off"
+              style="text-transform:uppercase"
+            />
+          </div>
+
+          <!-- Duration -->
+          <div class="form-group">
+            <label for="duration">Duration (hours)</label>
+            <input
+              type="number"
+              id="duration"
+              placeholder="1"
+              min="1"
+              max="24"
+              required
+            />
+          </div>
+
+          <!-- Fare Preview -->
+          <div class="fare-preview" id="fare-preview">
+            <span class="label">💡 Estimated Fare (₹10/hr)</span>
+            <span class="amount" id="fare-display">₹ —</span>
+          </div>
+
+          <!-- Submit -->
+          <div style="margin-top: 1.75rem;">
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span id="btn-text">✅ Confirm Booking</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- No slot warning -->
+      <div id="no-slot-warning" class="card" style="display:none; text-align:center; margin-top:1.5rem;">
+        <span style="font-size:2.5rem; display:block; margin-bottom:1rem;">⚠️</span>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+          No slot selected. Please go to the map and click a free slot first.
+        </p>
+        <a href="/" class="btn btn-primary">Go to Parking Map</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

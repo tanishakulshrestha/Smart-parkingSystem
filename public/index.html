@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking System — Live Map</title>
+  <meta name="description" content="View real-time availability of all 20 parking slots and book your spot instantly." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🅿️</span>
+        SmartPark
+      </a>
+      <div class="nav-links">
+        <a href="/" class="active" id="nav-map">Live Map</a>
+        <a href="/booking" id="nav-booking">Book Slot</a>
+        <a href="/admin" id="nav-admin">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page">
+    <div class="page-header">
+      <h1>🚗 Live Parking Map</h1>
+      <p>Click a green slot to book it instantly</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <span class="stat-dot green"></span>
+        <span id="free-count">—</span> Available
+      </div>
+      <div class="stat-chip">
+        <span class="stat-dot red"></span>
+        <span id="occupied-count">—</span> Occupied
+      </div>
+      <div class="stat-chip">
+        <span class="stat-dot accent"></span>
+        <span>20 Total Slots</span>
+      </div>
+    </div>
+
+    <!-- Parking Grid -->
+    <div id="parking-grid" class="parking-grid">
+      <div class="spinner-wrap" style="grid-column: 1/-1;">
+        <div class="spinner"></div>
+        <span>Loading slots…</span>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot green"></div>
+        <span>Free — Click to Book</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot red"></div>
+        <span>Occupied</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="/js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPark — Admin Dashboard</title>
+  <meta name="description" content="Admin dashboard for managing parking slots and viewing all bookings." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Admin Login Overlay -->
+  <div id="admin-login-overlay">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <h2>Admin Access</h2>
+      <p>Enter the admin password to access the dashboard</p>
+      <div class="form-group" style="text-align:left;">
+        <label for="admin-password-input">Password</label>
+        <input
+          type="password"
+          id="admin-password-input"
+          placeholder="Enter password"
+          autocomplete="current-password"
+        />
+      </div>
+      <button class="btn btn-primary btn-full" id="admin-login-btn">Unlock Dashboard</button>
+      <p class="login-error" id="login-error"></p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🅿️</span>
+        SmartPark
+      </a>
+      <div class="nav-links">
+        <a href="/" id="nav-map">Live Map</a>
+        <a href="/booking" id="nav-booking">Book Slot</a>
+        <a href="/admin" class="active" id="nav-admin">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page" id="admin-content" style="display:none;">
+    <div class="page-header">
+      <h1>⚙️ Admin Dashboard</h1>
+      <p>Manage bookings, free slots, and view revenue</p>
+    </div>
+
+    <!-- Revenue Banner -->
+    <div class="revenue-banner" id="revenue-banner">
+      <div>
+        <div class="revenue-label">💰 Total Revenue Collected</div>
+        <div class="revenue-amount" id="total-revenue">₹ 0</div>
+      </div>
+      <div class="revenue-stats">
+        <div class="rev-stat">
+          <div class="val" id="stat-total-bookings">0</div>
+          <div class="key">Total Bookings</div>
+        </div>
+        <div class="rev-stat">
+          <div class="val" id="stat-free-slots">0</div>
+          <div class="key">Free Slots</div>
+        </div>
+        <div class="rev-stat">
+          <div class="val" id="stat-occupied-slots">0</div>
+          <div class="key">Occupied</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refresh Button -->
+    <div style="display:flex; justify-content:flex-end; margin-bottom:1rem;">
+      <button class="btn btn-ghost" id="refresh-btn" onclick="loadAdminData()">
+        🔄 Refresh
+      </button>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="table-wrapper">
+        <table id="bookings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Slot</th>
+              <th>Name</th>
+              <th>Vehicle No.</th>
+              <th>Duration</th>
+              <th>Fare</th>
+              <th>Booked At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr>
+              <td colspan="8">
+                <div class="spinner-wrap">
+                  <div class="spinner"></div>
+                  <span>Loading bookings…</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
